@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Bolso 2.0</title>
+  <link rel="stylesheet" href="style.css?v=2.2" />
+  <script src="script.js?v=2.2" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">R$</span><span>Meu Bolso <small>2.0</small></span></a>
+      <nav aria-label="Navegação"><a href="#inicio">Visão geral</a><a href="#historico">Histórico</a><a href="#backup">Backup</a></nav>
+    </div>
+  </header>
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">CONTROLE FINANCEIRO PESSOAL</span><h1>Seu dinheiro, <br>suas conquistas.</h1><p>Organize suas finanças e acompanhe cada real.</p><div class="month-box"><label for="monthFilter">Mês de referência</label><input type="month" id="monthFilter" /></div></div>
+      <svg class="money-art" viewBox="0 0 360 235" role="img" aria-label="Ilustração de cédulas brasileiras de 100 reais" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="note" x2="1" y2="1"><stop stop-color="#def7ed"/><stop offset="1" stop-color="#75c7b3"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe6a0"/><stop offset="1" stop-color="#c58b2e"/></linearGradient></defs>
+        <circle cx="195" cy="115" r="108" fill="#fff" opacity=".07"/><circle cx="195" cy="115" r="87" fill="none" stroke="#fff" opacity=".12"/>
+        <g transform="translate(32 78) rotate(-12 128 60)"><rect width="257" height="120" rx="10" fill="#163c35" opacity=".35" transform="translate(5 9)"/><rect width="257" height="120" rx="10" fill="url(#note)"/><rect x="7" y="7" width="243" height="106" rx="6" fill="none" stroke="#378e85" stroke-width="2"/><path d="M13 48h130M13 52h130M13 101h135" stroke="#5da69d" stroke-width="1.5"/><text x="16" y="32" font-size="12" letter-spacing="1" font-weight="bold" fill="#23665e">BRASIL • REAL</text><text x="16" y="83" font-size="31" font-weight="bold" fill="#145f5d">R$ 100</text><ellipse cx="204" cy="59" rx="31" ry="39" fill="#9ed7ca" stroke="#4eaaa0"/><path d="M191 48c12-20 33-4 24 10l6 8-9 3-1 10-17 1-6-16z" fill="#428f86" opacity=".7"/><path d="M181 88q20-13 45 0" fill="none" stroke="#428f86" stroke-width="4"/><text x="195" y="105" font-size="9" fill="#23665e">REAL</text></g>
+        <g transform="translate(72 53) rotate(11 128 60)"><rect width="257" height="120" rx="10" fill="#163c35" opacity=".35" transform="translate(5 9)"/><rect width="257" height="120" rx="10" fill="url(#note)"/><rect x="7" y="7" width="243" height="106" rx="6" fill="none" stroke="#378e85" stroke-width="2"/><path d="M13 48h130M13 52h130M13 101h135" stroke="#5da69d" stroke-width="1.5"/><text x="16" y="32" font-size="12" letter-spacing="1" font-weight="bold" fill="#23665e">BRASIL • REAL</text><text x="16" y="83" font-size="31" font-weight="bold" fill="#145f5d">R$ 100</text><ellipse cx="204" cy="59" rx="31" ry="39" fill="#9ed7ca" stroke="#4eaaa0"/><path d="M191 48c12-20 33-4 24 10l6 8-9 3-1 10-17 1-6-16z" fill="#428f86" opacity=".7"/><path d="M181 88q20-13 45 0" fill="none" stroke="#428f86" stroke-width="4"/><text x="195" y="105" font-size="9" fill="#23665e">REAL</text></g>
 
+      </svg>
+    </section>
+    <p id="storageStatus" class="storage-status" role="status">Os dados são armazenados neste navegador.</p>
+    <section class="dashboard" aria-label="Resumo do mês">
+      <div class="card balance" id="balanceCard"><span class="metric-icon" aria-hidden="true">R$</span><h2>Saldo do mês</h2><p id="totalBalance">R$ 0,00</p></div>
+      <div class="card income"><span class="metric-icon" aria-hidden="true">↗</span><h2>Receitas</h2><p id="totalIncome">R$ 0,00</p></div>
+      <div class="card expense"><span class="metric-icon" aria-hidden="true">↘</span><h2>Despesas</h2><p id="totalExpense">R$ 0,00</p></div>
+    </section>
+    <section class="content-grid">
+      <article class="panel">
+        <h2 id="formTitle">Nova movimentação</h2>
+        <form id="transactionForm">
+          <div class="form-group"><label for="description">Descrição</label><input type="text" id="description" placeholder="Ex.: Mercado" maxlength="150" required /></div>
+          <div class="form-row">
+            <div class="form-group"><label for="type">Tipo</label><select id="type" required><option value="despesa">Despesa</option><option value="receita">Receita</option></select></div>
+            <div class="form-group"><label for="value">Valor (R$)</label><input type="number" id="value" step="0.01" min="0.01" max="999999999.99" placeholder="0,00" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="category">Categoria</label><select id="category" required><option>Alimentação</option><option>Moradia</option><option>Transporte</option><option>Educação</option><option>Lazer</option><option>Saúde</option><option>Salário</option><option>Outros</option></select></div>
+            <div class="form-group"><label for="date">Data</label><input type="date" id="date" required /></div>
+          </div>
+          <button type="submit" id="submitBtn" class="btn">+ Adicionar movimentação</button><button type="button" id="cancelEdit" class="btn secondary" hidden>Cancelar edição</button>
+          <p class="message" id="formMessage" role="status"></p>
+        </form>
+      </article>
+      <article class="panel history-panel" id="historico">
+        <div class="panel-header"><h2>Histórico do mês</h2><span id="transactionCount" aria-live="polite">0 registros</span></div>
+        <div class="form-row history-filters">
+          <div class="form-group"><label for="searchInput">Buscar movimentação</label><input type="search" id="searchInput" placeholder="Descrição ou categoria" /></div>
+          <div class="form-group"><label for="typeFilter">Filtrar por tipo</label><select id="typeFilter"><option value="todos">Todos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option></select></div>
+        </div>
+        <div id="transactionList" class="transaction-list" tabindex="0" role="region" aria-label="Histórico rolável de movimentações"></div>
+        <p class="hint">Role o histórico para consultar mais registros. Os totais acima consideram todo o mês.</p>
+      </article>
+    </section>
+    <section class="panel backup-panel" id="backup">
+      <div><h2>Segurança dos registros</h2><p class="hint">Exporte uma cópia de todos os meses ou importe um backup existente. Guarde o arquivo em local seguro.</p></div>
+      <div class="backup-actions"><button type="button" id="exportBtn" class="btn secondary">Exportar backup</button><button type="button" id="importBtn" class="btn secondary">Importar backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden /></div>
+      <p id="backupMessage" class="message" role="status"></p>
+    </section>
+    <footer>Meu Bolso 2.0 · Controle suas finanças com simplicidade.</footer>
+  </main>
+</body>
+</html>
